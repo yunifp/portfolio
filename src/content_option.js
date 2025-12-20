@@ -1,7 +1,7 @@
 const logotext = "YUNIF";
 const meta = {
     title: "YUNIF PUTRA PRADEKA",
-    description: "I’m Yunif Software Developer From Purbalingga",
+    description: "I’m Yunif Fullstack Developer From Purbalingga",
 };
 
 const introdata = {
@@ -10,7 +10,7 @@ const introdata = {
         first: "Fullstack Web Developer",
         second: "Mobile Developer",
         third: "Frontend Web Developer",
-        fourth: "Pop Punk Guitarist",
+        fourth: "Blues Guitarist",
     },
     description: "Passionate about building impactful digital experiences. With expertise in developing robust web and mobile applications, I transform ideas into scalable and efficient solutions.",
     your_img_url: "assets/images/bg.jpg",
@@ -106,9 +106,40 @@ const services = [{
 
 const dataportfolio = [
     {
+        img: "assets/images/exaque.png",
+        description: "Website PT Exaque Mandiri Makmur, Sistem Antrean Digital Kelas Enterprise",
+        link: "https://exaque.com/",
+    },
+    {
+        img: "assets/images/antre.png",
+        description: "Website PT AntrePintar.id, Sistem Antrean Digital Berbasis QR-Code",
+        link: "https://antrepintar.id/",
+    },
+    {
+        img: "assets/images/pbi.png",
+        description: "Website Profil Prodi Magister Pendidikan Bahasa Inggris Universitas Muhammadiyah Purwokerto",
+        link: "https://pbi-pascasarjana.ump.ac.id/",
+    },
+    {
+        img: "assets/images/pbio.png",
+        description: "Website Profil Prodi Pendidikan Biologi Universitas Muhammadiyah Purwokerto",
+        link: "https://pend-biologi.ump.ac.id/",
+    },
+
+    {
+        img: "assets/images/point.png",
+        description: "Point of sales apotek",
+        link: "https://github.com/yunifp/pointofsales_apotek",
+    },
+    {
         img: "assets/images/digi.png",
-        description: "Education games for elementary student with quizz inside games",
+        description: "Education games for english elementary student with quizz inside games",
         link: "https://digidogames.com/",
+    },
+    {
+        img: "assets/images/adu.png",
+        description: "Education games for elementary student with quizz inside games",
+        link: "https://github.com/EdgarZyah/adu_jagoan_inyong.git",
     },
 
     {
@@ -135,11 +166,6 @@ const dataportfolio = [
         img: "assets/images/news.png",
         description: "News Website NextJs Using NewsAPI",
         link: "https://news-website-nextjs-newsapi.vercel.app/",
-    },
-    {
-        img: "assets/images/point.png",
-        description: "Point of sales apotek",
-        link: "https://github.com/yunifp/pointofsales_apotek",
     },
     {
         img: "assets/images/sdc.jpg",
