@@ -23,34 +23,39 @@ const dataabout = {
 };
 const worktimeline = [
     {
-        jobtitle: "Fullstack Developer at PT Bejana Investidata Globalindo (Internship)",
-        where: "Bandung, West Java, Indonesia",
-        date: "2024",
+        jobtitle: "Fullstack Web Developer at PT Exaque Mandiri Makmur (Part-Time/Remote)",
+        where: "Remote",
+        date: "Oct 2025 - Dec 2025",
     },
     {
-        jobtitle: "DIGIDOGAMES Developer (Lecturer Research)",
+        jobtitle: "WordPress Developer at PT Antre Pintar Indonesia (Part-Time)",
+        where: "Indonesia",
+        date: "Sep 2025 - Dec 2025",
+    },
+    {
+        jobtitle: "Fullstack Developer at PT Bejana Investidata Globalindo (Internship)",
+        where: "Bandung, West Java, Indonesia",
+        date: "Sep 2024 - Dec 2024",
+    },
+    {
+        jobtitle: "Programmer & Front-End Developer at Digido Game (Lecturer Research)",
         where: "Purwokerto, Central Java, Indonesia",
-        date: "2024",
+        date: "Jun 2024 - Aug 2024",
     },
     {
         jobtitle: "Web Developer (Freelance)",
         where: "Purbalingga, Central Java, Indonesia",
-        date: "2022 - Present",
+        date: "Dec 2022 - Present",
     },
     {
-        jobtitle: "Youtube Content Creator (Menatap Channel)",
-        where: "Purbalingga, Central Java, Indonesia",
-        date: "2024 - Present",
-    },
-    {
-        jobtitle: "Video Editor (Menatap Channel)",
-        where: "Purbalingga, Central Java, Indonesia",
-        date: "2024 - Present",
-    },
-    {
-        jobtitle: "Anggota KPPS (Sirekap)",
+        jobtitle: "Content Creator & Video Editor (Menatap Channel)",
         where: "Purbalingga, Central Java, Indonesia",
         date: "2024",
+    },
+    {
+        jobtitle: "Anggota KPPS (Sirekap - Pemilu 2024)",
+        where: "Purbalingga, Central Java, Indonesia",
+        date: "Feb 2024",
     },
 ];
 
