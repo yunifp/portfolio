@@ -94,3 +94,12 @@ code {
 .color_sec {
     color: var(--secondary-color);
 }
+
+.h_bg-image {
+    /* ... properti yang sudah ada ... */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Tambahkan baris ini untuk efek transisi halus */
+    transition: background-image 0.5s ease-in-out;
+}

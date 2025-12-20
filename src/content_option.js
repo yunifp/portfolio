@@ -13,7 +13,11 @@ const introdata = {
         fourth: "Blues Guitarist",
     },
     description: "Passionate about building impactful digital experiences. With expertise in developing robust web and mobile applications, I transform ideas into scalable and efficient solutions.",
-    your_img_url: "assets/images/bg.jpg",
+    hero_images: [
+        "assets/images/bg.jpg",
+        "assets/images/me.jpg",
+        "assets/images/gitar.jpg"
+    ],
 };
 
 
