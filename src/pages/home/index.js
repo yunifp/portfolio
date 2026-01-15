@@ -58,6 +58,17 @@ export const Home = () => {
                       <div className="ring three"></div>
                     </div>
                   </Link>
+                  <div 
+                    id="button_h" 
+                    className="ac_btn btn" 
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => window.dispatchEvent(new Event('open-sidebar'))}
+                  >
+                    Kenal Lebih Lanjut
+                    <div className="ring one"></div>
+                    <div className="ring two"></div>
+                    <div className="ring three"></div>
+                  </div>
                   <a href="assets/file/cv.pdf" download>
                     <div id="button_h" className="ac_btn btn">
                       Download My CV

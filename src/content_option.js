@@ -16,7 +16,7 @@ const introdata = {
     hero_images: [
         "assets/images/bg.jpg",
         "assets/images/me.jpg",
-        "assets/images/gitar.jpg"
+        "assets/images/gitar.webp"
     ],
 };
 
@@ -260,6 +260,11 @@ const datacertificate = [
         link: "assets/file/msib.pdf",
     },
     {
+        img: "assets/images/profesi.jpg",
+        description: "English Proficiency Certificate",
+        link: "assets/file/profesi.pdf",
+    },
+    {
         img: "assets/images/serdak.png",
         description: "Game patent certificate from HaKI",
         link: "assets/file/dak.pdf",
@@ -268,7 +273,7 @@ const datacertificate = [
         img: "assets/images/serbek.png",
         description: "Game patent certificate from HaKI",
         link: "assets/file/bek.pdf",
-    }
+    },
 ];
 
 

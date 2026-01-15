@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./style.css";
 import { VscGrabber, VscClose } from "react-icons/vsc";
 import { Link } from "react-router-dom";
@@ -12,6 +12,20 @@ const Headermain = () => {
     setActive(!isActive);
     document.body.classList.toggle("ovhidden");
   };
+
+  useEffect(() => {
+    const handleOpenFromHome = () => {
+      if (isActive) {
+        handleToggle();
+      }
+    };
+
+    window.addEventListener('open-sidebar', handleOpenFromHome);
+    
+    return () => {
+      window.removeEventListener('open-sidebar', handleOpenFromHome);
+    };
+  }, [isActive]);
 
   return (
     <>
