@@ -38,6 +38,14 @@ body {
     border-right: 10px solid var(--primary-color);
 }
 
+@media (max-width: 575.98px) {
+    body {
+        padding-top: 56px;
+        border-left-width: 4px;
+        border-right-width: 4px;
+    }
+}
+
 ul {
     list-style: none;
 }

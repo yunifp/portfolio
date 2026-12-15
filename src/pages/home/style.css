@@ -31,58 +31,89 @@ section {
 }
 
 .intro_sec {
-    height: calc(100vh - 60px);
-    min-height: 700px;
-    height: 100vh;
-    margin-top: -60px;
+    min-height: calc(100vh - 60px);
+    padding: 1.5rem 0 2rem;
+    gap: 1.5rem;
 }
 
 @media (max-width:991.98px) {
     .intro_sec {
         display: block;
         height: auto!important;
+        padding: 1rem 0 2rem;
     }
 }
 
-.intro_sec .text,
-.intro_sec .h_bg-image {
-    width: 50%;
+.intro_sec .text {
+    width: 46%;
+    padding: 1rem 1.5rem 1rem 4.5rem;
+}
+
+.intro_sec .hero_gallery_wrap {
+    width: 54%;
+    padding: 0 2rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+@media (max-width: 1199.98px) {
+    .intro_sec .text {
+        padding: 1rem 1.25rem 1rem 2rem;
+    }
+
+    .intro_sec .hero_gallery_wrap {
+        padding: 0 1.5rem 0 0;
+    }
 }
 
 @media (max-width:991.98px) {
     .intro_sec .text,
-    .intro_sec .h_bg-image {
+    .intro_sec .hero_gallery_wrap {
         width: 100%;
+        padding: 0 1.25rem;
+    }
+
+    .intro_sec .hero_gallery_wrap {
+        margin-bottom: 1.75rem;
     }
 }
 
 .intro_sec .intro {
-    max-width: 450px;
+    max-width: 540px;
     margin: 0 auto;
 }
 
 @media (max-width:991.98px) {
     .intro_sec .intro {
         max-width: 700px;
-        padding-left: 20px;
-        padding-right: 20px;
+        padding-left: 8px;
+        padding-right: 8px;
     }
 }
 
-.intro_sec .intro .feature .wrap-icon {
-    background: 0 0!important;
-    width: auto;
-    height: auto;
-    margin-bottom: 0;
+.hero_role_badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
 }
 
-.intro_sec .intro .feature .wrap-icon svg {
-    color: #5cccc9;
+.hero_role_badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    background: rgba(128, 128, 128, 0.12);
+    color: var(--text-color);
+    opacity: 0.9;
 }
 
 .intro_sec .text h1 {
-    font-size: 30px;
-    margin-bottom: 50px;
+    font-size: 28px;
+    margin-bottom: 1.25rem;
     font-weight: 700;
 }
 
@@ -91,17 +122,376 @@ section {
     font-weight: 700;
 }
 
-.intro_sec .h_bg-image {
-    background-size: cover;
-    background-position: center;
-    min-height: 700px;
+.hero_desc {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    opacity: 0.88;
+    margin-bottom: 1.25rem;
+}
+
+.hero_highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero_highlight_item {
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background: linear-gradient(135deg, rgba(128, 128, 128, 0.1), rgba(128, 128, 128, 0.03));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hero_highlight_val {
+    font-family: Marcellus;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-color);
+}
+
+.hero_highlight_lbl {
+    font-size: 0.72rem;
+    opacity: 0.72;
+    line-height: 1.3;
+}
+
+.hero_puzzle_grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: 235px;
+    gap: 12px;
+    width: 100%;
+    overflow: visible;
+    padding: 8px 4px;
+}
+
+.hero_puzzle_tile {
     position: relative;
-    filter: saturate(0.5);
-    transition: background-image 0.5s ease-in-out;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background-color: var(--primary-color);
+    transform-origin: center center;
+    z-index: 1;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease,
+        box-shadow 0.35s ease,
+        border-color 0.3s ease;
+}
+
+.hero_puzzle_tile.span-8 {
+    grid-column: span 8;
+}
+
+.hero_puzzle_tile.span-6 {
+    grid-column: span 6;
+}
+
+.hero_puzzle_tile.span-4 {
+    grid-column: span 4;
+}
+
+.hero_puzzle_tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.45s ease, filter 0.3s ease;
+}
+
+.hero_puzzle_tile.is-expanded {
+    transform: scale(1.12);
+    z-index: 20;
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+.hero_puzzle_tile.is-expanded img {
+    filter: brightness(1.04) saturate(1.06);
+}
+
+.hero_puzzle_tile.is-dimmed {
+    opacity: 0.52;
+    transform: scale(0.98);
+}
+
+.hero_panel_overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.84) 0%,
+        rgba(0, 0, 0, 0.22) 40%,
+        transparent 68%
+    );
+    display: flex;
+    align-items: flex-end;
+    padding: 0.85rem 1rem;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+}
+
+.hero_puzzle_tile.is-expanded .hero_panel_overlay {
+    opacity: 1;
+}
+
+.hero_panel_caption {
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.hero_lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 1000000;
+}
+
+.hero_lightbox_inner {
+    position: relative;
+    max-width: min(92vw, 960px);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.hero_lightbox_inner img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+
+.hero_lightbox_caption {
+    color: #fff;
+    font-size: 0.95rem;
+    text-align: center;
+    margin: 0;
+}
+
+.hero_lightbox_close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: #111;
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero_gallery_controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0 4px;
+}
+
+.hero_gallery_nav {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.hero_nav_btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.hero_nav_btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.hero_slide_dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hero_slide_dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(128, 128, 128, 0.45);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hero_slide_dot.active {
+    width: 22px;
+    background: var(--secondary-color);
+}
+
+.hero_gallery_hint {
+    font-size: 0.78rem;
+    opacity: 0.65;
+    color: var(--text-color);
+}
+
+@media (hover: none) {
+    .hero_puzzle_tile.is-expanded {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .hero_puzzle_tile.is-dimmed {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero_panel_overlay {
+        opacity: 1;
+        padding: 0.65rem 0.75rem;
+    }
+
+    .hero_panel_caption {
+        font-size: 0.74rem;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .hero_puzzle_grid {
+        grid-auto-rows: 210px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .hero_puzzle_grid {
+        grid-auto-rows: 205px;
+        gap: 10px;
+    }
+
+    .hero_puzzle_tile.is-expanded {
+        transform: scale(1.04);
+    }
+
+    .hero_highlights {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .intro_sec .text,
+    .intro_sec .hero_gallery_wrap {
+        padding: 0 0.85rem;
+    }
+
+    .intro_sec .intro {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .intro_sec .text h2 {
+        font-size: 1.55rem;
+    }
+
+    .intro_sec .text h1 {
+        font-size: 1.35rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero_role_badge {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+    }
+
+    .hero_desc {
+        font-size: 0.88rem;
+    }
+
+    .hero_puzzle_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        gap: 8px;
+        padding: 4px 0;
+    }
+
+    .hero_puzzle_tile.span-8 {
+        grid-column: span 2;
+        aspect-ratio: 16 / 10;
+    }
+
+    .hero_puzzle_tile.span-6 {
+        grid-column: span 2;
+        aspect-ratio: 16 / 10;
+    }
+
+    .hero_puzzle_tile.span-4 {
+        grid-column: span 1;
+        aspect-ratio: 3 / 4;
+    }
+
+    .hero_highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .intro_btn-action {
+        gap: 8px;
+    }
+
+    .intro_btn-action .ac_btn {
+        padding: 6px 13px;
+        font-size: 0.85rem;
+    }
+
+    .hero_lightbox {
+        padding: 1rem;
+    }
+
+    .hero_lightbox_close {
+        top: 8px;
+        right: 8px;
+    }
+}
+
+.intro_btn-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .ac_btn {
-    padding: 4px 19px;
+    padding: 6px 18px;
     color: var(--secondary-color);
     position: relative;
     border: var(--secondary-color) 2px solid;
@@ -109,7 +499,8 @@ section {
     transition: all 0.6s cubic-bezier(0.55, 0, 0.1, 1);
     cursor: pointer;
     border-radius: 0;
-    margin-right: 20px;
+    margin-right: 0;
+    background: transparent;
 }
 
 .ac_btn a {
@@ -228,4 +619,330 @@ section {
     font-size: 14px;
     line-height: 1.3;
     color: var(--text-color)
+}
+
+.home_section {
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+    scroll-margin-top: 72px;
+}
+
+/* Coding Activity Section */
+.activity_subtitle {
+    font-size: 0.92rem;
+    opacity: 0.75;
+}
+
+.activity_profile_pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    color: var(--text-color);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.activity_profile_pill:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-color: var(--secondary-color);
+}
+
+.activity_featured_card,
+.activity_sub_card {
+    padding: 1.25rem 1.35rem;
+    border-radius: 14px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background: linear-gradient(135deg, rgba(128, 128, 128, 0.1), rgba(128, 128, 128, 0.03));
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.activity_featured_card {
+    margin-bottom: 1.25rem;
+}
+
+.activity_sub_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.activity_card_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.activity_platform_tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    opacity: 0.8;
+    margin-bottom: 0.35rem;
+}
+
+.activity_card_title {
+    font-family: Marcellus;
+    font-size: 1.15rem;
+    margin: 0;
+    color: var(--text-color);
+}
+
+.activity_handle_link {
+    font-size: 0.82rem;
+    opacity: 0.75;
+    text-decoration: none;
+    color: var(--text-color);
+    white-space: nowrap;
+}
+
+.activity_handle_link:hover {
+    opacity: 1;
+    color: var(--text-color);
+    text-decoration: underline;
+}
+
+.activity_img_wrap {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 0.65rem;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.activity_img_wrap:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.activity_img_wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+}
+
+.activity_card_caption {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    opacity: 0.75;
+    margin: 0;
+}
+
+@media (max-width: 767.98px) {
+    .activity_sub_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity_featured_card,
+    .activity_sub_card {
+        padding: 1rem;
+    }
+
+    .activity_img_wrap {
+        padding: 0.45rem;
+    }
+}
+
+.home_contact_sec {
+    padding-bottom: 5rem;
+}
+
+.home_contact_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.25rem;
+}
+
+.home_contact_card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: 12px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background: linear-gradient(135deg, rgba(128, 128, 128, 0.1), rgba(128, 128, 128, 0.03));
+    color: var(--text-color);
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.home_contact_card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(128, 128, 128, 0.6);
+    color: var(--text-color);
+}
+
+.home_contact_label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.65;
+}
+
+.home_contact_value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.exp_timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 2px solid rgba(128, 128, 128, 0.35);
+}
+
+.exp_card {
+    position: relative;
+    padding: 1.35rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background: linear-gradient(135deg, rgba(128, 128, 128, 0.1), rgba(128, 128, 128, 0.03));
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.exp_card::before {
+    content: "";
+    position: absolute;
+    left: calc(-1.5rem - 7px);
+    top: 1.65rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    border: 2px solid var(--bg-color);
+}
+
+.exp_card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(128, 128, 128, 0.55);
+}
+
+.exp_card_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.exp_role {
+    font-size: 1.2rem;
+    margin: 0 0 0.3rem;
+    color: var(--text-color);
+}
+
+.exp_company {
+    font-size: 0.95rem;
+    margin: 0;
+    opacity: 0.85;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.exp_type_badge {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    opacity: 0.85;
+}
+
+.exp_meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.exp_date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.exp_where {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.exp_highlights {
+    margin: 0.9rem 0 0;
+    padding-left: 1.15rem;
+    list-style: disc;
+}
+
+.exp_highlights li {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    opacity: 0.85;
+    margin-bottom: 0.35rem;
+}
+
+.exp_highlights li:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+    .home_section {
+        padding-top: 3rem;
+        padding-bottom: 1.5rem;
+        scroll-margin-top: 62px;
+    }
+
+    .home_contact_sec {
+        padding-bottom: 3rem;
+    }
+
+    .exp_timeline {
+        padding-left: 1rem;
+    }
+
+    .exp_card {
+        padding: 1.05rem;
+    }
+
+    .exp_card::before {
+        left: calc(-1rem - 7px);
+    }
+
+    .exp_role {
+        font-size: 1.05rem;
+    }
+
+    .exp_company {
+        font-size: 0.86rem;
+    }
+
+    .exp_highlights li {
+        font-size: 0.85rem;
+    }
+
+    .exp_meta {
+        align-items: flex-start;
+        text-align: left;
+    }
 }

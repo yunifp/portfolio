@@ -8,6 +8,7 @@ import { About } from "../pages/about";
 import { Socialicons } from "../components/socialicons";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import { Certificate } from "../pages/certificate";
+import { Motorcycles } from "../pages/motorcycles";
 
 const AnimatedRoutes = withRouter(({ location }) => (
   <TransitionGroup>
@@ -26,6 +27,7 @@ const AnimatedRoutes = withRouter(({ location }) => (
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/certificate" element={<Certificate />} />
         <Route path="/contact" element={<ContactUs />} />
+        <Route path="/motorcycles" element={<Motorcycles />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </CSSTransition>

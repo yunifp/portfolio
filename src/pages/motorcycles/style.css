@@ -1,0 +1,488 @@
+.moto_page {
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+    color: var(--text-color);
+}
+
+/* Magazine Masthead */
+.moto_masthead {
+    margin-bottom: 2.5rem;
+}
+
+.moto_masthead_bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.65rem 0;
+    border-top: 2px solid var(--secondary-color);
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.moto_masthead_bar--bottom {
+    border-top: 1px solid rgba(128, 128, 128, 0.35);
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+.moto_masthead_title_wrap {
+    text-align: center;
+    padding: 2.25rem 0 2rem;
+}
+
+.moto_masthead_title {
+    font-family: Marcellus;
+    font-size: clamp(2.4rem, 7vw, 5.2rem);
+    letter-spacing: 0.12em;
+    line-height: 1.02;
+    margin: 0 0 0.75rem;
+    text-transform: uppercase;
+}
+
+.moto_masthead_sub {
+    font-size: 0.92rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin: 0;
+}
+
+.moto_back_link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.25s ease;
+}
+
+.moto_back_link:hover {
+    opacity: 0.7;
+    color: var(--text-color);
+}
+
+/* 3 Core Spec Pillars */
+.moto_pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.moto_pillar_card {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-top: 3px solid var(--secondary-color);
+    background: linear-gradient(135deg, rgba(128, 128, 128, 0.1), rgba(128, 128, 128, 0.02));
+}
+
+.moto_pillar_tag {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.4rem;
+}
+
+.moto_pillar_value {
+    font-family: Marcellus;
+    font-size: 1.35rem;
+    margin: 0;
+    line-height: 1.25;
+}
+
+/* Editorial Story + Spec Sheet */
+.moto_editorial_spread {
+    margin-bottom: 3.5rem;
+}
+
+.moto_kicker {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 0.75rem;
+}
+
+.moto_story_box {
+    height: 100%;
+    padding: 1.75rem;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background: rgba(128, 128, 128, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.moto_pullquote {
+    font-family: Marcellus;
+    font-size: 1.45rem;
+    line-height: 1.4;
+    margin: 0 0 1.15rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--secondary-color);
+}
+
+.moto_story_text {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    opacity: 0.85;
+    margin: 0;
+}
+
+.moto_spec_card {
+    height: 100%;
+    padding: 1.75rem;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    background: linear-gradient(145deg, rgba(128, 128, 128, 0.12), rgba(128, 128, 128, 0.03));
+}
+
+.moto_spec_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.moto_spec_header .moto_kicker {
+    margin-bottom: 0;
+}
+
+.moto_spec_stamp {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    padding: 3px 8px;
+    border: 1px solid var(--secondary-color);
+    text-transform: uppercase;
+}
+
+.moto_spec_list {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.moto_spec_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px dashed rgba(128, 128, 128, 0.3);
+}
+
+.moto_spec_row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.moto_spec_row dt {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.moto_spec_row dd {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Magazine Photo Gallery */
+.moto_section_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.moto_section_title {
+    font-family: Marcellus;
+    font-size: 2rem;
+    margin: 0;
+}
+
+.moto_plate_count {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    opacity: 0.65;
+}
+
+.moto_mag_grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.moto_plate {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.moto_plate--wide {
+    grid-column: span 8;
+}
+
+.moto_plate--tall,
+.moto_plate--portrait {
+    grid-column: span 4;
+}
+
+.moto_plate--half {
+    grid-column: span 6;
+}
+
+.moto_plate.has-img {
+    cursor: pointer;
+}
+
+.moto_plate_frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    background: linear-gradient(135deg, rgba(128, 128, 128, 0.14), rgba(128, 128, 128, 0.04));
+    aspect-ratio: 16 / 10;
+}
+
+.moto_plate--tall .moto_plate_frame,
+.moto_plate--portrait .moto_plate_frame {
+    aspect-ratio: 3 / 4;
+}
+
+.moto_plate--wide .moto_plate_frame {
+    aspect-ratio: 16 / 10;
+}
+
+.moto_plate_fig {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.moto_plate_frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    filter: contrast(1.04);
+}
+
+.moto_plate.has-img:hover .moto_plate_frame img {
+    transform: scale(1.05);
+}
+
+.moto_plate_placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    padding: 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+}
+
+.moto_placeholder_label {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    padding: 4px 10px;
+    border: 1px dashed rgba(128, 128, 128, 0.55);
+    opacity: 0.75;
+}
+
+.moto_placeholder_hint {
+    font-size: 0.82rem;
+    opacity: 0.55;
+    margin: 0;
+}
+
+.moto_plate_caption {
+    padding-top: 0.15rem;
+}
+
+.moto_plate_title {
+    font-family: Marcellus;
+    font-size: 1.15rem;
+    margin: 0 0 0.25rem;
+}
+
+.moto_plate_desc {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    opacity: 0.72;
+    margin: 0;
+}
+
+/* Lightbox */
+.moto_lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 1000000;
+}
+
+.moto_lightbox_inner {
+    position: relative;
+    max-width: min(92vw, 1000px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.moto_lightbox_inner img {
+    max-width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.moto_lightbox_meta {
+    text-align: center;
+    color: #fff;
+}
+
+.moto_lightbox_meta span {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    opacity: 0.7;
+    margin-bottom: 0.25rem;
+}
+
+.moto_lightbox_meta strong {
+    font-family: Marcellus;
+    font-size: 1.2rem;
+    display: block;
+}
+
+.moto_lightbox_meta p {
+    font-size: 0.88rem;
+    opacity: 0.8;
+    margin: 0.25rem 0 0;
+}
+
+.moto_lightbox_close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: #111;
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 991.98px) {
+    .moto_pillars {
+        grid-template-columns: 1fr;
+    }
+
+    .moto_plate--wide,
+    .moto_plate--half {
+        grid-column: span 12;
+    }
+
+    .moto_plate--tall,
+    .moto_plate--portrait {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .moto_plate--tall,
+    .moto_plate--portrait {
+        grid-column: span 12;
+    }
+
+    .moto_page {
+        padding-top: 1.25rem;
+        padding-bottom: 3rem;
+    }
+
+    .moto_masthead_title_wrap {
+        padding: 1.5rem 0 1.25rem;
+    }
+
+    .moto_masthead_sub {
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+    }
+
+    .moto_pillar_card {
+        padding: 1rem 1.1rem;
+    }
+
+    .moto_pillar_value {
+        font-size: 1.15rem;
+    }
+
+    .moto_story_box,
+    .moto_spec_card {
+        padding: 1.2rem;
+    }
+
+    .moto_pullquote {
+        font-size: 1.18rem;
+    }
+
+    .moto_spec_row {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .moto_spec_row dd {
+        text-align: left;
+    }
+
+    .moto_section_title {
+        font-size: 1.55rem;
+    }
+
+    .moto_lightbox {
+        padding: 1rem;
+    }
+
+    .moto_lightbox_close {
+        top: 8px;
+        right: 8px;
+    }
+}

@@ -1,15 +1,100 @@
 .po_items_ho {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 2rem;
     margin-top: 2rem;
+}
+
+.po_card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.po_card_meta {
+    padding: 0 2px;
+}
+
+.po_card_title {
+    font-family: Marcellus;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin: 0;
+    color: var(--text-color);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.po_card_role {
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin: 0.25rem 0 0;
+    line-height: 1.35;
+    color: var(--text-color);
 }
 
 .po_item {
     position: relative;
     overflow: hidden;
     border-radius: 12px;
+    aspect-ratio: 16 / 10;
     transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.po_item--no-img {
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    background-color: var(--primary-color);
+}
+
+.po_placeholder {
+    width: 100%;
+    height: 100%;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.35rem;
+    background: linear-gradient(135deg, rgba(128, 128, 128, 0.14), rgba(128, 128, 128, 0.04));
+    color: var(--text-color);
+    transition: opacity 0.3s;
+}
+
+.po_item:hover .po_placeholder,
+.po_item.is-open .po_placeholder {
+    opacity: 0;
+}
+
+.po_placeholder_badge {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    opacity: 0.75;
+    margin-bottom: 0.25rem;
+}
+
+.po_placeholder_title {
+    font-size: 1.15rem;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.po_placeholder_role {
+    font-size: 0.8rem;
+    opacity: 0.75;
+    margin: 0;
+}
+
+.po_placeholder_tech {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    margin: 0.25rem 0 0;
+    line-height: 1.4;
 }
 
 .po_item img {
@@ -18,6 +103,55 @@
     object-fit: cover;
     border-radius: 12px;
     transition: opacity 0.3s;
+}
+
+.po_slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.po_slider_track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.po_item .po_slider_slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.po_slider_dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 2;
+}
+
+.po_slider_dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.45);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.po_slider_dot.active {
+    background-color: #fff;
+    transform: scale(1.2);
 }
 
 .po_item:hover {
@@ -31,25 +165,42 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.82);
     color: white;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    padding: 1rem;
     opacity: 0;
     transition: opacity 0.3s;
     border-radius: 12px;
+    overflow-y: auto;
+    z-index: 3;
 }
 
-.po_item:hover .content {
+.po_item:hover .content,
+.po_item.is-open .content {
     opacity: 1;
 }
 
-.po_item .content p {
-    margin-bottom: 1rem;
+.po_content_title {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
     text-align: center;
-    padding: 0 10px;
+    color: #fff;
+}
+
+.po_item .content p {
+    margin-bottom: 0.75rem;
+    text-align: center;
+    padding: 0 6px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.po_item .content p:last-child {
+    margin-bottom: 0;
 }
 
 .po_item .content a {
@@ -63,4 +214,24 @@
 
 .po_item .content a:hover {
     background-color: #f0f0f0;
+}
+
+@media (max-width: 575.98px) {
+    .po_items_ho {
+        gap: 1.35rem;
+        margin-top: 1.25rem;
+    }
+
+    .po_item .content {
+        padding: 0.75rem;
+    }
+
+    .po_item .content p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .po_card_title {
+        font-size: 0.98rem;
+    }
 }
